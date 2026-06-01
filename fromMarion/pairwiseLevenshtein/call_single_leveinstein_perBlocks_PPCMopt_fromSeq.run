@@ -1,0 +1,31 @@
+#!/bin/bash -l
+  
+#SBATCH --mail-type NONE 
+#SBATCH --partition cpu
+#SBATCH --ntasks 1
+#SBATCH --cpus-per-task 1 
+#SBATCH --mem 2G 
+#SBATCH --export NONE
+
+module load gcc
+module load python
+source Levenshtein/levenshteinDistEnv/bin/activate
+
+inputFile_i=$1
+inputFile_j=$2
+outputFile=$3
+fromSeq=$4
+
+echo STARTING AT `date`
+echo "calculate_Levenstein_distances_FR_perBlock"
+
+echo "inputFile_i:${inputFile_i}"
+echo "inputFile_j:${inputFile_j}"
+echo "outputFile:${outputFile}"
+echo "fromSeq:>seq_${fromSeq}"
+
+cmd="python script_levenshtein_optimized_vPPCM_ML.py ${inputFile_i} ${inputFile_j} ${outputFile}"
+echo "command:${cmd}"
+python script_levenshtein_optimized_vPPCM_fromSeq_ML.py ${inputFile_i} ${inputFile_j} ${outputFile} ${fromSeq} 
+
+echo ENDING AT `date`
